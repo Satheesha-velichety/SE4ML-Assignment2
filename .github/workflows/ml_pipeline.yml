@@ -1,12 +1,15 @@
-name: ML Pipeline
+name: Code Quality Checks
 
 on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
-  train-model:
+  lint:
     runs-on: ubuntu-latest
 
     steps:
@@ -18,14 +21,14 @@ jobs:
       with:
         python-version: '3.11'
 
-    - name: Install Dependencies
+    - name: Install Linting Tools
       run: |
-        pip install -r requirements.txt
+        pip install ruff black
 
-    - name: Train Model
+    - name: Run Black
       run: |
-        python train_model.py
+        black --check .
 
-    - name: Evaluate Model
+    - name: Run Ruff
       run: |
-        python evaluate_model.py
+        ruff check .
